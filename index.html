@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Localizing Temporal Errors in AI-Generated Videos via JEPA Predictive Inconsistency — WACV 2027</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn" />
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" />
+<style>
+  :root{
+    --ink:#101728;
+    --body:#2c3444;
+    --muted:#6b7488;
+    --line:#e5e9f1;
+    --soft:#f7f8fc;
+    --accent:#3049d8;
+    --accent-soft:#eef1ff;
+    --max:900px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:#fff;color:var(--body);
+    font-family:"Inter","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:16.5px;line-height:1.75;-webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3{font-family:"Newsreader","Iowan Old Style",Georgia,serif;color:var(--ink);font-weight:600;margin:0;letter-spacing:-.01em}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 26px}
+
+  header.top{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.9);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;height:54px;max-width:var(--max);margin:0 auto;padding:0 26px;gap:22px}
+  .nav .brand{font-family:"Newsreader",Georgia,serif;font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap}
+  .nav ul{display:flex;gap:20px;list-style:none;margin:0 0 0 auto;padding:0}
+  .nav a{font-size:14px;color:var(--muted);font-weight:500}
+  .nav a:hover{color:var(--accent);text-decoration:none}
+
+  .hero{
+    padding:64px 0 40px;
+    background:radial-gradient(760px 300px at 12% -20%, #eef2ff 0%, rgba(238,242,255,0) 64%);
+    border-bottom:1px solid var(--line);
+  }
+  .badge{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    padding:5px 12px;border-radius:999px;
+    background:#eaf5f2;color:#0d6b5f;border:1px solid #cfe8e2;margin-bottom:20px;
+  }
+  h1.title{font-size:clamp(27px,3.6vw,42px);line-height:1.2}
+  h1.title em{font-style:normal;color:var(--accent)}
+  .authors{margin-top:22px;color:var(--ink);font-size:16px}
+  .affil{margin-top:4px;color:var(--muted);font-size:14px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+  .btn{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:8px 15px;border-radius:9px;font-size:14px;font-weight:500;
+    border:1px solid var(--line);background:#fff;color:var(--ink);
+    transition:box-shadow .14s ease,transform .14s ease;
+  }
+  .btn:hover{text-decoration:none;transform:translateY(-1px);box-shadow:0 6px 16px rgba(16,23,40,.08)}
+  .btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+
+  section{padding:54px 0;border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:none}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:20px}
+  .sec-num{font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--accent)}
+  h2{font-size:clamp(21px,2.2vw,27px)}
+  p{margin:0 0 14px}
+  p:last-child{margin-bottom:0}
+
+  .abstract{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:26px 28px;font-size:16.5px}
+  .abstract strong{color:var(--ink)}
+
+  figure{margin:0}
+  .figbox{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff}
+  .figbox img{display:block;width:100%;height:auto;border-radius:8px}
+  figcaption{margin-top:12px;color:var(--muted);font-size:13.5px;padding-left:11px;border-left:2px solid var(--line)}
+  figcaption b{color:var(--ink);font-weight:600}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .step{border:1px solid var(--line);border-radius:12px;padding:18px 18px 20px}
+  .step .k{
+    display:inline-flex;width:24px;height:24px;border-radius:7px;align-items:center;justify-content:center;
+    background:var(--accent-soft);color:#2338a8;font-size:12.5px;font-weight:700;margin-bottom:10px;
+  }
+  .step h3{font-size:16.5px;margin-bottom:6px}
+  .step p{font-size:14px;margin:0;color:var(--body)}
+
+  .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0}
+  .metric{border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center;background:#fff}
+  .metric .v{font-family:"Newsreader",serif;font-size:28px;font-weight:600;color:var(--ink)}
+  .metric .l{font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+
+  .callout{background:var(--soft);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:18px 20px;font-size:14.5px;margin-top:22px}
+  .callout b{color:var(--ink)}
+
+  .bib{
+    position:relative;background:#0f1524;border-radius:12px;padding:20px 22px;color:#c9d3ea;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.75;overflow-x:auto;
+  }
+  .copy{
+    position:absolute;top:11px;right:11px;background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.16);color:#e6ecf9;font-family:"Inter",sans-serif;
+    font-size:12px;padding:5px 10px;border-radius:7px;cursor:pointer;
+  }
+  .copy:hover{background:rgba(255,255,255,.16)}
+
+  footer{padding:32px 0 48px;color:var(--muted);font-size:13px}
+  footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+  @media (max-width:760px){
+    .steps,.metrics{grid-template-columns:1fr}
+    .nav ul{display:none}
+    .hero{padding:44px 0 32px}
+    section{padding:42px 0}
+    .abstract{padding:22px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <nav class="nav">
+    <div class="brand">JEPA-Loc</div>
+    <ul>
+      <li><a href="#abstract">Abstract</a></li>
+      <li><a href="#method">Method</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#bibtex">BibTeX</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="badge">Accepted at WACV 2027</div>
+    <h1 class="title">Localizing Temporal Errors in AI-Generated Videos via <em>JEPA Predictive Inconsistency</em></h1>
+    <div class="authors">Zhaoyuan Zhang<sup>1</sup>, Minshan Xie<sup>1,†</sup>, Tien-Tsin Wong<sup>2</sup></div>
+    <div class="affil">
+      <sup>1</sup> Guangdong University of Technology, China &nbsp;·&nbsp; <sup>2</sup> Monash University, Australia &nbsp;·&nbsp;
+      <a href="mailto:msxie@gdut.edu.cn">msxie@gdut.edu.cn</a>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="https://arxiv.org/pdf/2612.05238">Paper (PDF)</a>
+      <a class="btn" href="https://arxiv.org/abs/2612.05238">arXiv</a>
+      <a class="btn" href="https://github.com/Seele-111/jepa-system">Code</a>
+      <a class="btn" href="#bibtex">BibTeX</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Overview figure ===== -->
+<section>
+  <div class="wrap">
+    <figure>
+      <div class="figbox">
+        <img src="figs/overview.jpg" alt="Overview of JEPA-Loc: V-JEPA temporal and I-JEPA spatial surprise signals are fused, aggregated into multi-scale event tokens, then passed through a temporal locator, proposal confidence scorer and topology-aware refinement to produce disjoint error segments." />
+      </div>
+      <figcaption><b>Figure 1. Overview of JEPA-Loc.</b> We extract V-JEPA temporal and I-JEPA spatial surprise signals (<em>F<sub>t</sub><sup>v</sup></em>, <em>F<sub>t</sub><sup>i</sup></em>), fused into a composite dual-JEPA representation. Multi-scale temporal aggregation produces robust event tokens. The temporal locator predicts frame-level error probabilities, from which segment proposals are derived. A proposal confidence scorer scores each proposal, and topology-aware graph constraints refine the proposals by suppressing over-merging and separating disjoint error segments.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="abstract">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">01</span><h2>Abstract</h2></div>
+    <div class="abstract">
+      <p>
+        Current video generation models produce various localized spatiotemporal defects, from low-level visual artifacts to high-level physically invalid motion. Existing evaluation metrics only measure global visual quality but fail to locate frame/segment-level errors, hindering fine-grained quality analysis and post-processing refinement. To resolve this gap, we define a binary temporal error localization task to identify localized generation flaws.
+      </p>
+      <p>
+        We present <strong>JEPA-Loc</strong>, a lightweight reference-free framework utilizing V-JEPA/I-JEPA prediction surprises for temporal error localization. Instead of treating JEPA merely as a frozen encoder, we take its latent prediction discrepancies as core error cues and enhance them with multi-scale temporal aggregation and graph-based structural modeling for hierarchical fine-grained reasoning. Extensive experiments validate the effectiveness of our predictor-driven signals for temporal error localization. Our method establishes a robust lightweight baseline and provides practical insights for fine-grained quality assessment of synthetic videos.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="method">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Method</h2></div>
+    <p>
+      JEPA-Loc is a two-stage localization pipeline built on frozen I-JEPA and V-JEPA backbones. Rather than reusing static encoder features as a global quality cue, it measures latent prediction residuals as error evidence: normal segments keep dynamics aligned with learned real-world priors and show small mismatch, while segments contaminated by structural or physical anomalies break temporal rules and produce strong residual responses.
+    </p>
+    <div class="steps">
+      <div class="step">
+        <div class="k">1</div>
+        <h3>Dual-JEPA Surprise</h3>
+        <p>Frozen I-JEPA captures static spatial defects, and V-JEPA models temporal inconsistency and inter-frame motion drift. Their prediction-surprise signals <em>F<sub>t</sub><sup>i</sup></em> and <em>F<sub>t</sub><sup>v</sup></em> are fused into a composite dual-JEPA representation <em>F<sub>t</sub><sup>c</sup></em>.</p>
+      </div>
+      <div class="step">
+        <div class="k">2</div>
+        <h3>Multi-scale Event Tokens</h3>
+        <p>Composite surprises are aggregated across temporal scales to form robust event tokens <em>F</em>. Multi-scale aggregation suppresses frame-wise noise spikes and adapts to defective segments of varying lengths before dense prediction.</p>
+      </div>
+      <div class="step">
+        <div class="k">3</div>
+        <h3>Detection & Topology Refinement</h3>
+        <p>A temporal locator outputs frame-level error probabilities <em>p</em>; segment proposals <em>v<sub>i</sub></em> are scored by a proposal confidence scorer (<em>q</em>). Topology-aware graph constraints refine boundaries, suppressing over-merging and separating disjoint defective segments into the final error set <em>Ŷ</em>.</p>
+      </div>
+    </div>
+    <div class="callout">
+      <b>Key observation.</b> Normal segments produce small latent deviations, while error-prone regions yield strong residual responses. This severity–mismatch correlation lets predictor residuals act as direct evidence for locating flawed segments, without pixel reconstruction or artifact-category prediction.
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Results</h2></div>
+
+    <figure>
+      <div class="figbox">
+        <img src="figs/results.jpg" alt="Qualitative localization examples: generated clips with temporal errors, inconsistency heatmap over offending frames and regions, and predicted versus ground-truth error intervals." />
+      </div>
+      <figcaption><b>Figure 2. Qualitative localization examples across representative generated-video artifacts.</b> Red boxes highlight visually defective regions in selected frames. The figure illustrates the kinds of localized artifacts targeted by the binary temporal localization protocol rather than claiming category-level classification.</figcaption>
+    </figure>
+
+    <div class="metrics">
+      <div class="metric"><div class="v">0.8208</div><div class="l">Segment-level F1</div></div>
+      <div class="metric"><div class="v">0.9084</div><div class="l">Precision</div></div>
+      <div class="metric"><div class="v">0.7490</div><div class="l">Recall</div></div>
+    </div>
+
+    <p>
+      On the annotated Full215 benchmark (215 clips, 275 manually annotated error events), JEPA-Loc reaches a segment-level F1 of <strong>0.8208</strong> with balanced precision and recall. Ablation confirms that predictor-derived surprise contributes <strong>+0.4028</strong> absolute F1 over an encoder-proxy baseline (0.8208 vs. 0.418), showing that prediction residuals — not appearance feature similarity — are the reliable error cue. The topology-aware module reduces unreasonable over-merging and keeps discontinuous error intervals separate.
+    </p>
+
+  </div>
+</section>
+
+<section id="bibtex">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">04</span><h2>BibTeX</h2></div>
+    <div style="position:relative">
+      <pre class="bib" id="bibcode">@inproceedings{zhang2027jepatemporal,
+  title     = {Localizing Temporal Errors in {AI}-Generated Videos
+               via {JEPA} Predictive Inconsistency},
+  author    = {Zhang, Zhaoyuan and Xie, Minshan and Wong, Tien-Tsin},
+  booktitle = {Proceedings of the IEEE/CVF Winter Conference
+               on Applications of Computer Vision (WACV)},
+  year      = {2027}
+}</pre>
+      <button class="copy" id="copyBtn" type="button">Copy</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2027 Zhaoyuan Zhang, Minshan Xie, Tien-Tsin Wong.</div>
+    <div>WACV 2027 · JEPA-Loc project page</div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var btn = document.getElementById('copyBtn');
+    var code = document.getElementById('bibcode');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var text = code.innerText;
+      var done = function () { btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent='Copy'; }, 1500); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { btn.textContent = 'Ctrl+C'; }
+        document.body.removeChild(ta);
+      }
+    });
+  })();
+</script>
+</body>
+</html>
